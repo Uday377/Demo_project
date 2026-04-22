@@ -1,0 +1,400 @@
+to add default:
+---------------------------------
+
+Synatx:
+
+alter table table_name
+modify existing_column_name existing_datatype null/not null default "default_value";
+
+
+
+15. TO DROP PRIMARY KEY
+------------------------------------------
+
+SYNATX:
+
+ALTER TABLE TABLE_NAME
+DROP PRIMARY KEY;
+
+---------------------------------------------------------------------------
+ERROR: WE CAN'T DROP FROM A TABLE IF PRIMARY KEY COLUMN IS ACTING AS FOREIGN KEY IN ANOTHER TABLE.
+-------------------------------------------------------------------------------
+
+ERROR: WE CAN'T DROP PRIMARY KEY IF PRIMARY KEY COLUMN IS ASSIGNED WITH AUTO_INCEMENT.
+--------------------------------------------------------------------------------
+
+
+16. TO DROP DEFAULT CONSTRAINT:
+
+SYNATX:
+ALTER TABLE TABLE_NAME
+ALTER COLUMN EXISTING_COLUMN_NAME
+DROP DEFAULT;
+---------------------------------------------------------------------------------
+
+
+
+17. TO DROP AUTO_INCREMENT:
+
+SYNATX:
+ALTER TABLE TABLE_NAME
+MODIFY EISTING_COLUMN_NAME EXISTING_DATA_TYPE NULL/NOT NULL;
+-------------------------------------------------------------------------------
+
+
+18. TO DROP OTHER CONSTRAINTS (UNIQUE, CHECK AND FOREGIN KEY):
+
+SYNATX:
+ALTER TABLE TABLE_NAME
+DROP CONSTRAINT CONSTRAINT_NAME;
+
+-----------------------------------------------------------------------------------
+
+FOR CONSTRAINT_NAME
+
+USE INFORMATION SCHEMA;
+
+SELECT * FROM TABLE_CONSTRAINTS;
+--------------------------------------------------------------------------------
+
+
+
+
+
+-------------------------------------------------------------------------------
+DDL(DATA MANIPULATION LANGUAGE):
+
+---------------------------------------------------------------------------------
+INSERT :
+ IT IS USED TO ADD/INSERT RECORDS INTO A TABLE.
+
+SYNTAX:1
+
+INSERT INTO TABLE_NAME VALUES(V1, V2, V3,...................Vn);
+
+
+(WHEN EVER WE KNOW THE COLUMN NAME AND COLUMN ORDER FROM A TABLE)
+
+
+
+
+
+
+
+
+
+10/04/2026
+
+
+DQL(Data Query Language):
+----------------------------------------------------------------------
+Write a query to display employee first name and date of birth from emps table ??
+
+SELECT FNAME, DOB FROM EMPS;
+-------------------------------------------------------------------------------
+
+2. WRITE A QUERY TO DISPLAY FIRST NAME, LASTNAME, SALARY, MANAGER ID AND DATE OF JOINING FROM EMPS TABLE???
+
+SELECT FNAME, LNAME, SAL, DOJ,MGR FROM EMPS;
+----------------------------------------------------------------------------------
+
+
+3. WQTD DETAILS OF EMPS FROM EMPS TABLE??
+
+SELECT * FROM EMPS;
+-----------------------------------------------------------------------------------
+
+4. WQTD EMPLOYEE JOB, STATUS AND ANNUAL SALARY FROM EMPS TABLE??
+
+SELECT JOB, STATUS, SAL * 12 FROM EMPS;
+-----------------------------------------------------------------------------------
+
+
+5. WQTD FNAME, JOB AND ANNUAL COMMISSION FROM EMPS TABLE??
+
+SELECT FNAME,JOB, COMM FROM EMPS;
+-----------------------------------------------------------------------------------------
+
+6. WQTD EMPLOYEE FNAME, STATUS, AND SALARY WITH 25000 BNUS??
+
+SELECT FNAME, STATUS, SAL + 25000 FROM EMPS;
+-----------------------------------------------------------------------------------------
+
+7. WQTD FNAME, CUSTOMER ID, LOCATION ID, AND SALARY WITH 10% HIKE??
+
+SELECT FNAME, CID, LID, (SAL/10) + SAL FROM EMPS;
+--------------------------------------------------------------------------------------------
+
+8. WQTD LNAME, MGR, SALARY WITH 2500 BONUS AND COMMISION WITH 20% HIKE
+
+SELECT LNAME , MGR, SAL + 2500, COMM+(COMM/5) FROM EMPS;
+
+---------------------------------------------------------------------------------------
+
+9. WQTD FNAME, LNAME AND SALARY WITH 15% DEDUCTION?
+
+SELECT FNAME, LNAME, SAL-(SAL * 15/100) FROM EMPS;
+---------------------------------------------------------------------------------------------------
+
+10. WQTD FNAME, JOB AND ANNUAL SALARY WITH 10% HIKE?
+
+SELECT FNAME, JOB, SAL *12+((SAL*12)/10) FROM EMPS;
+-------------------------------------------------------------------------------------------------------
+
+11. WQTD FNAME, LNAME, SALARY WITH 30% HIKE, ANNUAL SALARY WITH 40 % DEDUCTION, COMMISION WITH 50 % DEDUCTION AND ANNUAL COMMISION WITH 60% HIKE ?
+
+SELECT FNAME, LNAME, SAL+(SAL* (30/100)), SAL *12 -((SAL*12) *(40/100)), COMM -(COMM * (50/100)), COMM*12 +((COMM * 12) *(60/100)) FROM EMPS;
+----------------------------------------------------------------------------------------------------------------------------
+
+12. WQTD 
+
+----------------------------------------------------------------------------------------------------
+
+AND, OR, NOT	
+
+
+
+SYNATX : SELECT * FROM TABLE_NAME WHERE CONDITION AND CONDITION_2
+
+-------------------------------------------------------------------------------------
+
+18. WQTD DETAILS OF EMPLYOEE ALONG WITH ANNUAL SALARY IF ANNUAL SALARY IS MORE THAN 500000?????
+
+SELECT FNAME, (SAL*12) AS ANNUAL_SALARY FROM EMPS WHERE SAL*12 >500000;
+
+-----------------------------------------------------------------------------------------------------
+
+19. WQTD UNIQE JOB ROLES PRESENT IN EMPS TABLE???
+
+SELECT DISTINCT JOB FROM EMPS;
+
+-------------------------------------------------------------------------------------------------------------
+
+20. WQTD UNIQE COMBINATIONS OF EMPLOYEE STATUS AND MGR
+
+SELECT DISTINCT STATUS, MGR FROM EMPS;
+
+---------------------------------------------------------------------------------------------------------------
+
+
+
+OPERATORS:
+-----------------------------------
+
+
+ARTHMETIC OPERATORS (+,-,*,/,%)
+RELATIONAL OPERATORS (<,>,<=,>=,!=,=)
+LOGICAL OPRATORS (AND, OR)
+SPECIAL OPERATORS (IN, NOT IN, BETWEEN, NOT BETWEEN, IS, LIKE, NOT LIKE)
+SUBQUERY OPERATORS (ALL, ANY)
+
+
+
+LOGICAL OPERATOR:
+
+OR: IT RETURNS TRUE IF ANY INPUT IS TRUE.
+
+AND: IT RETURNS TRUE IF INPUTS ARE TRUE.
+
+OR:
+X	Y	Z
+0	0	0
+0	1	1
+1	0	1
+1	1	1
+
+AND:
+X	Y	Z
+0	0	0
+0	1	0
+1	0	0
+1	1	1
+
+
+
+
+
+--------------------------------------------------------------------------------
+21. WQTD DETAILS OF EMPLOYEE IF EMPS ARE WORKING AS CHEF OR CHASHIER??/
+
+SELECT * FROM EMPS WHERE JOB = "CHEF" OR JOB = "CHASHIER";
+
+----------------------------------------------------------------------------------------------------
+
+22. WQTD FNAME, LNAME, JOB , DOB AND DATE OF JOINING IF EMPS BORN DURING YEAR 1995??
+
+SELECT FNAME, LNAME, JOB, DOB, DOJ FROM EMPS WHERE DOB >= "1995-01-01" AND DOB<="1995-12-31";
+
+--------------------------------------------------------------------------------------------------------------
+
+22. WQTD DETAILS OF EMPS IF EMPS ARE WORKING AS SECURITY AND GETTING SALARY LESS THAN 80000???
+
+SELECT * FROM EMPS WHERE JOB ="SECURITY" AND SAL<80000;
+
+----------------------------------------------------------------------------------------------------------
+
+23. WQTD DETAILS OF EMPS WHO ARE WORKING AS SECURITY OR MANAGER AND THERE STATUES IS AVIALBLE??
+
+SELECT * FROM EMPS WHERE (JOB ="SECURITY" OR JOB = "MANAGER") AND STATUS ="AVAILABLE";
+
+---------------------------------------------------------------------------------------------------------
+
+24. WQTD DETAILS OF EMPS IF EMPS BORN AFTER THE YEAR 1987 AND WORKING AS WAITER, CHEF, CLEANER OR DELIVERY AND EMPLOYEE IS MALE???
+
+SELECT * FROM EMPS WHERE (DOB > "1987-01-01") AND (JOB = "WAITER" OR JOB= "CHEF" OR JOB="CLEANER" OR JOB = "DELIVERY")AND (GENDER = "M");
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+
+
+26. WQTD ITEM NAME AND PRICE FROM MENU ITEM TABLE IF PRICE IS EITHER 250, 350, OR 300???
+
+SELECT NAME, PRICE FROM MENU_ITEMS WHERE (PRICE = 250 OR PRICE=350 OR PRICE=300);
+
+--------------------------------------------------------------------------------------------------------------------
+
+IN : 
+
+IT IS MULTI VALUE OPERATOR WHICH TAKES MULTIPLE VALUES AT THE RHS AND SINGLE VALUE AT THE LHS.
+
+SYNATX:
+
+COLUMN_NAME/EXPRESSION IN (V1, V2, V3............Vn);
+
+-> IN WORKS ON OR CONDITION
+
+WHEN TO USE IN
+
+-> WHEN EVER WE NEED TO INCLUDE MULTIPLE VALUES BASED ON OR CONDITION THEN WE USE IN OPERATOR.
+
+EXAMPLE:
+
+WQTD EMPLOYEE NAME IF EMPLOYEE IS GETTING SALARY AS 100, 200, 300 OR 400??/
+
+-> SELECT NAME FROM EMPS WHERE SAL IN (100, 200, 300 ,400);
+
+NAME	SAL
+RAJU	300
+RAMU	500
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+27. WQTD DETAILS OF EMPLOYEE IF EMPS ARE WORKING AS SECURITY, CHEF OR DELIVERY AND HIRED IN THE YEAR 2018???
+
+SELECT * FROM EMPS WHERE (JOB IN("SECURITY", "CHEF", "DELIVERY")),(DOJ > "2018-01-01" AND DOJ<"2018-12-31");
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+28. WQTD DETAILS OF ITEMS IF ITEM NAME IS MASALA DOSA OR FISH CURRY??
+
+SELECT * FROM MENU_ITEMS WHERE NAME IN("MASALA DOSA", "FISH CURRY"); 
+
+----------------------------------------------------------------------------------------------------------------------
+
+29. WQTD DETAILS OF EMPS IF EMPS STATUS NOT BUSY AND OFFLINE ???
+
+SELECT * FROM EMPS WHERE STATUS != "BUSY" AND STATUS != "OFFLINE" ;
+
+                        OR
+
+SELECT * FROM EMPS WHERE STATUS NOT IN("BUSY","OFFLINE");
+
+--------------------------------------------------------------------------------------------------------------------
+
+NOT IN:
+-------------------
+
+IT IS MULTI VALUE OPERATOR WHICH TAKES MULTIPLE VALUES AT RHS AND SINGLE VALUE AT LHS.
+
+SYNTAX:
+---------
+
+COLUMN NAME / EXPRESSION NOT IN (V1, V2, V3, ...............Vn);
+
+
+
+-> NOT IN WORKS IN AND CONDITION
+
+WHEN TO USE NOT IN
+
+-> WHEN EVER WE NEED TO AVOID MULTIPLE VALUES BASED ON AND CONDITION NOT IN OPERATOR.
+
+EXAMPLE:
+
+WQTD EMPLOYEE NAME IF EMPLOYEE IS NOT GETTING SALARY AS (100, 200, 300, 400)??
+
+-> SELECT NAME FROM EMPS WHERE SAL NOT IN(100, 200, 300, 400);
+
+OUTPUT:
+
+NAME
+_______________
+
+RAMU
+_______________
+
+
+---------------------------------------------------------------------------------
+
+TABLE: 
+
+NAME	SAL
+RAJU	300
+RAMU	500
+
+
+--------------------------------------------------------------------------------------------------------
+
+30. WQTD DETAILS OF EMPS WHO BORN IN THE YEAR 1992 AND NOT WORKING AS MANAGER, CHEF AND HIRED IN THE YEAR 2018 BUT NOT A FEMALE???
+
+SELECT * FROM EMPS WHERE (DOB >= "1992-01-01" OR DOB <= "1992-12-31") AND (JOB NOT IN("MANAGER", "CHEF"))  AND (DOJ >= "2018-01-01" AND DOJ <="2018-12-31") AND (GENDER != "F"); 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+31. WQTD FNAME, SAL IF EMPS ARE GETTING SALARY MORE THAN OR EQUAL TO 24000 AND LESS THAN OR EQUALS TO 75000???
+
+SELECT FNAME, SAL FROM EMPS WHERE SAL >= 24000 AND SAL <= 75000 ;
+
+----------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
